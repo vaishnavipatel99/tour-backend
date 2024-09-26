@@ -1,14 +1,17 @@
-
-import express from 'express' 
+import express from 'express'
 import dotenv from 'dotenv'
 import mongoose from 'mongoose'
 import cors from 'cors'
-import cookieParser from "cookie-parser"
-import tourRoute from './routers/tours.js'
-import userRoute from './routers/users.js'
-import authRoute from './routers/auth.js'
-import reviewRoute from './routers/reviews.js'
-import bookingRoute from './routers/bookings.js'
+import cookieparser from 'cookie-parser'
+
+import utourRoutes from './routes/tours.js';
+import userRoute from './routes/users.js'
+import authRoute from './routes/auth.js'
+import reviewRoute from './routes/reviews.js'
+import bookingRoute from './routes/bookings.js'
+import adminRoutes from './routes/adminRoute.js'
+import tourRoute from './routes/adminRoute.js'
+// Load environment variables
 
 dotenv.config();
 const app = express();
@@ -28,16 +31,23 @@ const connect = async()=>{
         console.log("MongoDB database connection failed");
     }
 }
+// const adminRoutes = require('./routes/admin.js');
+// //middleware           
 
-//middleware            
-app.use(express.json());
-app.use(cors(corsOptions));
-app.use(cookieParser());
+app.use(express.json())
+app.use(cors(corsOptions))
+app.use(cookieparser())
+app.use('/api/v1/tours', utourRoutes);
 app.use('/api/v1/auth',authRoute);
 app.use('/api/v1/tours',tourRoute);
 app.use('/api/v1/users',userRoute);
 app.use('/api/v1/review',reviewRoute);
-app.use('/api/v1/booking', bookingRoute);
+app.use('/api/v1/booking',bookingRoute);
+app.use('/api/v1/admin', adminRoutes);
+
+app.use((req, res) => {
+    res.status(404).send('Not Found');
+  });
 
 app.listen(port,()=>{
     connect();

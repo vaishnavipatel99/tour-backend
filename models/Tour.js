@@ -18,7 +18,7 @@ const tourSchema = new mongoose.Schema(
     distance: {
       type: Number,
       required: true,
-    },
+    },    
     photo: {
       type: String,
       required: true,
