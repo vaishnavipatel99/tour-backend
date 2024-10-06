@@ -29,6 +29,8 @@ import { verifyAdmin } from '../utils/verifyAdmin.js'; // Correct import
 import { deleteUser, getAllUser } from '../controllers/userController.js';
 import { getBooking,getAllBooking,deleteBooking } from '../controllers/bookingController.js';
 import verifyToken from '../utils/verifyToken.js';
+import {addAdmin} from '../controllers/addAdmin.js';
+
 const router = express.Router();
 
 // Manage tours
@@ -37,6 +39,7 @@ router.post('/tour', verifyAdmin, createTour);
 router.put('/tour/:id', verifyAdmin, updateTour);
 router.delete('/tour/:id', verifyAdmin, deleteTour);
 router.get('/tour', getAllTour);
+router.post('/add', addAdmin);
 
 // Manage users
 router.get("/", verifyToken, getAllUser);
