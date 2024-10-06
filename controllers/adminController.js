@@ -5,7 +5,9 @@ import Tour from '../models/Tour.js';
 
 
 export const adminLogin = async (req, res) => {
+  console.log(req)
   const { email, password } = req.body;
+  console.log(req.body)
   try {
     const admin = await Admin.findOne({ email });
     if (!admin) return res.status(404).json({ success: false, message: 'Admin not found' });
