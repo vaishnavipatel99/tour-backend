@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 import Admin from './models/UserAdmin.js'; // Adjust path as necessary
 
-export const addAdmin = async () => {
+const addAdmin = async () => {
     const email = 'admin@example.com';
     const password = 'admin123'; // Temporary plain text password
 
