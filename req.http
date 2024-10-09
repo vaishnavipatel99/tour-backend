@@ -1,0 +1,17 @@
+POST http://localhost:4000/api/v1/admin/login
+Content-Type: application/json
+
+{
+    "email":"admin@example.com",
+    "password":"admin123"
+}
+
+###
+
+POST http://localhost:4000/api/v1/auth/login
+Content-Type: "application/json"
+
+{
+    "email": "vaishnavi@gmail.com",
+    "password": "12345"
+}

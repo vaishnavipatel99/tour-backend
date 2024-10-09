@@ -1,8 +1,6 @@
 import Admin from '../models/Admin.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import Tour from '../models/Tour.js';
-
 
 export const adminLogin = async (req, res) => {
   const { email, password } = req.body;
