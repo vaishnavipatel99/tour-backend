@@ -105,6 +105,17 @@ export const verifyUser = (req, res, next) => {
         }
     });
 };
+
+export const verifyBooking = (req, res, next) => {
+    verifyToken(req, res, () => {
+        if (req.user) {
+            next(); // Proceed if user is authenticated
+        } else {
+            return res.status(403).json({ success: false, message: "You're not authorized to book" });
+        }
+    });
+};
+
 // export const verifyUser1 = (req, res, next) => {
 //   const { role } = req.user;
 //   if (role !== 'user') {

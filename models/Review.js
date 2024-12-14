@@ -1,10 +1,46 @@
+// import mongoose from "mongoose";
+
+// const reviewSchema = new mongoose.Schema(
+//   {
+//     productId: {
+//       type: mongoose.Types.ObjectId,
+//       ref: "Tour",
+//     },
+//     username: {
+//       type: String,
+//       required: true,
+//     },
+//     reviewText: {
+//       type: String,
+//       required: true,
+//     },
+//     rating: {
+//       type: Number,
+//       required: true,
+//       min: 0,
+//       max: 5,
+//       default: 0,
+//     },
+//   },
+//   { timestamps: true }
+// );
+
+// export default mongoose.model("Review", reviewSchema);
+
+
 import mongoose from "mongoose";
 
 const reviewSchema = new mongoose.Schema(
   {
-    productId: {
+    tourId: {
       type: mongoose.Types.ObjectId,
       ref: "Tour",
+      required: true,
+    },
+    userId: {
+      type: mongoose.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
     username: {
       type: String,

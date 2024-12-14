@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
-import Admin from '../models/Admin.js'; // Adjust path as necessary
+import Admin from './models/UserAdmin.js'; // Adjust path as necessary
 
-export const addAdmin = async () => {
+const addAdmin = async () => {
     const email = 'admin@example.com';
     const password = 'admin123'; // Temporary plain text password
 
@@ -13,9 +13,9 @@ export const addAdmin = async () => {
         password: hashedPassword,
     });
 
-    try {       
+    try {
         await newAdmin.save();
-        console.log('Admin added successfully');    
+        console.log('Admin added successfully');
     } catch (error) {
         console.error('Error adding admin:', error);
     } finally {

@@ -10,12 +10,15 @@ router.post('/', verifyAdmin, createTour);
 
 //update tour
 router.put('/:id', verifyAdmin, updateTour);
+router.put('/admin/tour/:id', verifyAdmin, updateTour);
 
 // //delete tour
 router.delete('/:id',verifyAdmin, deleteTour);
 
 // //get single new tour
 router.get('/:id',getSingleTour);
+router.get('/admin/tour/:id',verifyAdmin, getSingleTour);
+
 
 // //get all tour
 router.get('/',getAllTour);

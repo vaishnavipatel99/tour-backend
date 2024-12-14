@@ -92,7 +92,7 @@ export const getSingleTour = async(req,res)=>{
 
 //get all tours
 export const getAllTour = async (req, res) => {
-    console.log("Request hit the getAllTour route");
+    // console.log("Request hit the getAllTour route");
     try {
       const tours = await Tour.find({});
       res.status(200).json({ success: true, data: tours });
@@ -102,7 +102,7 @@ export const getAllTour = async (req, res) => {
   };
   
 
-//get tours by search
+//get tour by search
 
 export const getTourBySearch = async (req, res) => {
     const city = new RegExp(req.query.city, 'i'); // case-insensitive regex
@@ -139,49 +139,56 @@ export const getTourBySearch = async (req, res) => {
   
 
 
-//get featured tour
-// export const getFeaturedTour = async(req,res)=>{
-
+// export const getFeaturedTour = async (req, res) => {
+//     const page = parseInt(req.query.page) || 0; // Handle pagination with page number
+//     const limit = 20; // Define the limit per page
+  
 //     try {
-//         const tours = await Tour.find({featured:true})
-//         .populate('reviews')
-//         .limit(8);
-
-//         res.status(200).json({
-//             sucess: true, 
-//             message: 'Successful', 
-//             data:tours
-//         });
+//       const tours = await Tour.find()
+//         .skip(page * limit) // Skip tours for pagination
+//         .limit(limit);
+  
+//       res.status(200).json({
+//         success: true,
+//         data: tours,
+//       });
 //     } catch (err) {
-//         res.status(404).json({
-//             sucess: false, 
-//             message: 'not found', 
-//             error: err.message,
-//          });
+//       res.status(500).json({
+//         success: false,
+//         message: 'Failed to fetch tours',
+//       });
 //     }
-// };
-
+//   };
 
 export const getFeaturedTour = async (req, res) => {
-    const page = parseInt(req.query.page) || 0; // Handle pagination with page number
-    const limit = 20; // Define the limit per page
-  
-    try {
-      const tours = await Tour.find()
-        .skip(page * limit) // Skip tours for pagination
-        .limit(limit);
-  
+  const page = parseInt(req.query.page) || 0; // Handle pagination with page number
+  const limit = 12; // Define the limit per page
+
+  try {
+      // Only fetch tours where isFeatured is true
+      const tours = await Tour.find({ featured: true })
+          .skip(page * limit) // Skip tours for pagination
+          .limit(limit);
+
+      if (!tours || tours.length === 0) {
+          return res.status(404).json({
+              success: false,
+              message: 'No featured tours found',
+          });
+      }
+
       res.status(200).json({
-        success: true,
-        data: tours,
+          success: true,
+          data: tours,
       });
-    } catch (err) {
+  } catch (err) {
       res.status(500).json({
-        success: false,
-        message: 'Failed to fetch tours',
+          success: false,
+          message: 'Failed to fetch featured tours',
       });
-    }
-  };
+  }
+};
+
   
 
 
