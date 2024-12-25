@@ -138,28 +138,6 @@ export const getTourBySearch = async (req, res) => {
   };
   
 
-
-// export const getFeaturedTour = async (req, res) => {
-//     const page = parseInt(req.query.page) || 0; // Handle pagination with page number
-//     const limit = 20; // Define the limit per page
-  
-//     try {
-//       const tours = await Tour.find()
-//         .skip(page * limit) // Skip tours for pagination
-//         .limit(limit);
-  
-//       res.status(200).json({
-//         success: true,
-//         data: tours,
-//       });
-//     } catch (err) {
-//       res.status(500).json({
-//         success: false,
-//         message: 'Failed to fetch tours',
-//       });
-//     }
-//   };
-
 export const getFeaturedTour = async (req, res) => {
   const page = parseInt(req.query.page) || 0; // Handle pagination with page number
   const limit = 12; // Define the limit per page

@@ -81,23 +81,6 @@ export const getSingleUser = async(req,res)=>{
     }
 };
 
-//getAll user
-// export const getAllUser = async(req,res)=>{
-
-//     try {
-//         const users = await User.find({})
-
-//         res.status(200).json({sucess: true, 
-//             message: 'Successful', 
-//             data:users
-//         });
-//     } catch (err) {
-//         res.status(404).json({
-//             sucess: false, 
-//             message: 'not found', 
-//          });
-//     }
-// };
 export const getAllUser = async (req, res) => {
     try {
       const users = await User.find();
